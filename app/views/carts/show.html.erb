@@ -1,0 +1,53 @@
+<h1 style="text-align: center;">Your Cart</h1>
+
+<% if @cart_items.empty? %>
+  <p style="text-align: center;">Your cart is empty.</p>
+<% else %>
+  <div style="max-width: 800px; margin: 0 auto;">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background-color: #f2f2f2;">
+          <th style="padding: 10px; border: 1px solid #ddd;">Image</th>
+          <th style="padding: 10px; border: 1px solid #ddd;">Product</th>
+          <th style="padding: 10px; border: 1px solid #ddd;">Quantity</th>
+          <th style="padding: 10px; border: 1px solid #ddd;">Price</th>
+          <th style="padding: 10px; border: 1px solid #ddd;">Subtotal</th>
+          <th style="padding: 10px; border: 1px solid #ddd;">Remove</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% total = 0 %>
+        <% @cart_items.each do |product, quantity| %>
+          <% subtotal = product.price * quantity %>
+          <% total += subtotal %>
+          <tr>
+            <td style="padding: 10px; text-align: center;">
+              <% if product.image.attached? %>
+               <%= image_tag url_for(product.image), style: "width: 100px; height: auto;" %>
+              <% else %>
+                <p>No image</p>
+              <% end %>
+            </td>
+            <td style="padding: 10px; text-align: center;"><%= product.name %></td>
+            <td style="padding: 10px; text-align: center;"><%= quantity %></td>
+            <td style="padding: 10px; text-align: center;">$<%= product.price %></td>
+            <td style="padding: 10px; text-align: center;">$<%= '%.2f' % subtotal %></td>
+            <td style="padding: 10px; text-align: center;">
+              <%= button_to "Remove", remove_from_cart_path(product), method: :delete, data: { confirm: "Are you sure?" }, style: "padding: 6px 12px; background-color: red; color: white; border: none; border-radius: 4px;" %>
+            </td>
+          </tr>
+        <% end %>
+        <tr style="font-weight: bold; background-color: #e9ecef;">
+          <td colspan="4" style="padding: 10px; text-align: right;">Grand Total:</td>
+          <td colspan="2" style="padding: 10px; text-align: left;">$<%= '%.2f' % total %></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <%= link_to "Continue Shopping", products_path, class: "btn", style: "padding: 10px 20px; background-color: #007BFF; color: white; border-radius: 5px; text-decoration: none;" %>
+    </div>
+  </div>
+<% end %>
+
+<%= link_to "Checkout", "/checkout", class: "button", style: "margin-top: 20px; padding: 10px 20px; background-color: green; color: white; border-radius: 5px;" %>

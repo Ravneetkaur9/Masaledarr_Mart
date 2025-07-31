@@ -1,0 +1,43 @@
+<h1>Invoice</h1>
+
+<p><strong>Customer:</strong> <%= @customer.name %></p>
+<p><strong>Province:</strong> <%= @customer.province %></p>
+<p><strong>Address:</strong> <%= @customer.address.presence || "Not provided" %></p>
+
+<table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+  <thead>
+    <tr>
+      <th style="border-bottom: 1px solid #ccc;">Product</th>
+      <th style="border-bottom: 1px solid #ccc;">Quantity</th>
+      <th style="border-bottom: 1px solid #ccc;">Price</th>
+      <th style="border-bottom: 1px solid #ccc;">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% subtotal = 0 %>
+    <% @cart_items.each do |item| %>
+      <% product = item.product %>
+      <% line_total = product.price * item.quantity %>
+      <% subtotal += line_total %>
+      <tr>
+        <td><%= product.name %></td>
+        <td><%= item.quantity %></td>
+        <td>$<%= '%.2f' % product.price %></td>
+        <td>$<%= '%.2f' % line_total %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+  <p><strong>Subtotal:</strong> $<%= '%.2f' % ( @order.total - @order.gst - @order.pst - @order.hst ) %></p>
+  <% if @order.hst > 0 %>
+    <p><strong>HST:</strong> $<%= '%.2f' % @order.hst %></p>
+  <% else %>
+    <% if @order.gst > 0 %><p><strong>GST:</strong> $<%= '%.2f' % @order.gst %></p><% end %>
+    <% if @order.pst > 0 %><p><strong>PST:</strong> $<%= '%.2f' % @order.pst %></p><% end %>
+  <% end %>
+  <p><strong>Total:</strong> $<%= '%.2f' % @order.total %></p>
+</div>
+
+<%= link_to "Back to Products", products_path, style: "display: inline-block; margin-top: 20px; background-color: #007BFF; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none;" %>

@@ -1,0 +1,27 @@
+<h1>Checkout</h1>
+
+<%= form_with url: "/checkout", method: :post, local: true do %>
+  <div>
+    <label>Name</label><br>
+    <input type="text" name="customer[name]" required>
+  </div>
+
+  <div>
+    <label>Address</label><br>
+    <input type="text" name="customer[address]">
+  </div>
+
+  <div>
+    <label>Province</label><br>
+    <select name="customer[province]" required>
+      <option value="">Select Province</option>
+      <option value="Ontario">Ontario</option>
+      <option value="Manitoba">Manitoba</option>
+      <option value="Alberta">Alberta</option>
+    </select>
+  </div>
+
+  <div style="margin-top: 10px;">
+    <button type="submit">Place Order</button>
+  </div>
+<% end %>
