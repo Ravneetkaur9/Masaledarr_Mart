@@ -54,3 +54,5 @@ def customer_params
   params.require(:customer).permit(:name, :address, :province)
 end
 end
+
+#test 
