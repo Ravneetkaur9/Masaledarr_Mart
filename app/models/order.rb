@@ -8,3 +8,4 @@ class Order < ApplicationRecord
   validates :pst, numericality: true
   validates :hst, numericality: true
 end
+# test 
