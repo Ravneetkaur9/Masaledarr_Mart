@@ -15,7 +15,7 @@ class CartsController < ApplicationController
   redirect_to cart_path, notice: "Product added to cart!"
 end
 
-
+# remove 
   def remove
     product_id = params[:product_id].to_s
     session[:cart]&.delete(product_id)
