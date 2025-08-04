@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # ✅ Use PostgreSQL
-gem 'pg', '~> 1.1'
+gem 'pg', '~> 1.6'
 
 # ✅ Use Devise for authentication
 gem 'devise'
