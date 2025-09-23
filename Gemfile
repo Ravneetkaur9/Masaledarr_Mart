@@ -14,7 +14,7 @@ gem 'sprockets-rails'
 gem 'sassc-rails'
 
 # ✅ Rails framework
-gem "rails", "~> 8.0.2"
+gem "rails", "~> 8.0.3"
 
 
 # ✅ Standard Rails stack
